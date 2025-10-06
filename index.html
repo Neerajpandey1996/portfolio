@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Neeraj Pandey • Cloud Security Automation Engineer</title>
+  <meta name="description" content="Cloud Security Automation Engineer with 6+ years across AWS and GCP, specializing in Python security automation, IaC, Kubernetes, and proactive threat detection." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Fira+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0b1020;
+      --card:#121935;
+      --muted:#96a2d1;
+      --text:#e8ecff;
+      --accent:#6aa0ff;
+      --accent-2:#8b5cf6;
+      --chip:#1b2450;
+      --success:#22c55e;
+      --warning:#f59e0b;
+      --danger:#ef4444;
+      --ring: 0 0 0 3px rgba(106,160,255,.25);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --glass: rgba(255,255,255,.06);
+      --b:#223063;
+      --grad: linear-gradient(135deg, #6aa0ff 0%, #8b5cf6 100%);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin:0; padding:0; background: var(--bg); color: var(--text); font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji"; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 16px 80px; }
+
+    /* Header */
+    .hero {
+      position: relative;
+      border-radius: 20px;
+      padding: 28px;
+      background: radial-gradient(1200px 400px at 20% -20%, rgba(106,160,255,.15), transparent 60%),
+                  radial-gradient(1200px 400px at 80% 120%, rgba(139,92,246,.12), transparent 60%),
+                  var(--card);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.06);
+    }
+    .hero:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background:
+        radial-gradient(40% 60% at 20% 10%, rgba(106,160,255,.15), transparent 60%),
+        radial-gradient(40% 60% at 80% 90%, rgba(139,92,246,.12), transparent 60%);
+      filter: blur(30px);
+      z-index:0;
+    }
+    .hero-top { display:flex; gap:24px; align-items:center; position:relative; z-index:1; }
+    .avatar {
+      width: 92px; height:92px; border-radius: 16px;
+      background: linear-gradient(180deg,#1c2448,#0f1531);
+      border: 1px solid rgba(255,255,255,.08);
+      display:flex; align-items:center; justify-content:center;
+      font-weight:800; letter-spacing:.5px;
+      color:#dbe7ff;
+      box-shadow: 0 10px 20px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.05);
+    }
+    .avatar span { font-size: 24px; }
+    .hero h1 { margin: 0; font-size: 28px; line-height: 1.2; }
+    .subtitle { color: var(--muted); margin-top: 6px; }
+    .contact { margin-top: 12px; display:flex; flex-wrap: wrap; gap: 8px 14px; }
+    .contact a, .contact span {
+      display:inline-flex; align-items:center; gap:8px; padding:8px 12px;
+      border-radius: 999px; background: var(--glass); color: var(--text); font-size: 14px;
+      border:1px solid rgba(255,255,255,.08);
+    }
+    .contact a:hover { background: rgba(106,160,255,.12); text-decoration:none; }
+
+    /* Grid */
+    .grid { display:grid; grid-template-columns: 1.1fr .9fr; gap: 24px; margin-top: 24px; }
+    @media (max-width: 900px){ .grid { grid-template-columns: 1fr; } }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .card h3 {
+      margin: 0 0 12px;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: .2px;
+      display:flex; align-items:center; gap:10px;
+    }
+    .eyebrow {
+      text-transform: uppercase;
+      font-size: 12px; letter-spacing: .14em; color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    /* About */
+    .about p { margin: 0; color: #dbe3ff; line-height: 1.7; }
+
+    /* Skills */
+    .chips { display:flex; flex-wrap:wrap; gap:10px; }
+    .chip {
+      background: var(--chip);
+      border:1px solid rgba(255,255,255,.1);
+      padding:8px 12px;
+      border-radius:999px; font-size:13px; color:#dfe6ff;
+    }
+    .chip.badge { padding:6px 10px; font-size:12px; background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); }
+
+    /* Projects */
+    .proj {
+      display:grid; gap:14px;
+    }
+    .proj-item {
+      padding:16px; border:1px solid rgba(255,255,255,.08);
+      border-radius:14px; background: linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01));
+    }
+    .proj-item h4 { margin: 0 0 6px; font-size:16px; }
+    .meta { display:flex; gap:10px; flex-wrap: wrap; margin-top:6px; }
+    .pill { font-size:12px; padding:6px 10px; border-radius:999px; border:1px solid rgba(255,255,255,.1); color:#cfe0ff; background: rgba(106,160,255,.1); }
+    .impact { margin-top:8px; color:#dbe7ff; font-size:14px; line-height:1.65; }
+
+    /* Experience */
+    .xp { display:grid; gap:16px; }
+    .xp-item { padding:16px; border:1px solid rgba(255,255,255,.08); border-radius:14px; background: linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01)); }
+    .xp-top { display:flex; justify-content:space-between; gap:10px; align-items:baseline; }
+    .role { font-weight:700; }
+    .company { color:#cbd8ff; }
+    .loc { color: var(--muted); font-size: 13px; }
+    .time { color:#b6c6ff; font-size:13px; }
+    .ul { margin:10px 0 0; padding-left:18px; }
+    .ul li { margin:8px 0; line-height:1.6; color:#dbe7ff; }
+
+    /* Education */
+    .edu { display:grid; gap:12px; }
+    .edu-item { display:flex; justify-content:space-between; gap:12px; border:1px solid rgba(255,255,255,.08); background: linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01)); border-radius:14px; padding:14px 16px; }
+    .edu-item div:first-child { min-width:0; }
+    .degree { font-weight:700; }
+    .school { color:#cfd9ff; }
+    .when { color:#b6c6ff; font-size:13px; white-space:nowrap; }
+
+    /* CTA / Footer */
+    .cta {
+      margin-top: 20px;
+      background: var(--grad);
+      border-radius: 16px;
+      padding: 18px 20px;
+      color: white;
+      display:flex; justify-content:space-between; align-items:center; gap:16px;
+      border: 1px solid rgba(255,255,255,.1);
+    }
+    .cta p { margin: 0; font-weight: 600; }
+    .cta a.button {
+      display:inline-flex; align-items:center; gap:10px;
+      padding:10px 14px; border-radius:10px; color:#0b1020; font-weight:700; background:#eaf1ff; border:1px solid #c9dbff;
+      text-decoration:none;
+    }
+    .cta a.button:hover { filter: brightness(.96); }
+    footer { margin-top: 20px; color: var(--muted); font-size: 13px; text-align: center; }
+
+    /* Utilities */
+    .kicker { display:inline-flex; align-items:center; gap:10px; padding:8px 12px; border-radius:999px; background: rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); font-size: 13px; color:#d9e3ff; }
+    .sr { position:absolute; left:-9999px; top:auto; width:1px; height:1px; overflow:hidden; }
+    .section { margin-top: 24px; }
+    .hr { height:1px; background: rgba(255,255,255,.08); border:0; margin: 14px 0; }
+    .tagline { font-family: "Fira Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; color:#cfe1ff; font-size:13px; }
+
+    /* Focus */
+    a:focus-visible, button:focus-visible { outline: none; box-shadow: var(--ring); border-radius: 10px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <header class="hero" role="banner" aria-label="Intro">
+      <div class="hero-top">
+        <div class="avatar" aria-hidden="true"><span>NP</span></div>
+        <div>
+          <h1>Neeraj Pandey</h1>
+          <div class="subtitle">Cloud Security Engineer • AWS & GCP • Python • Kubernetes</div>
+          <div class="contact" aria-label="Contact and links">
+            <a href="mailto:neerajntl92@gmail.com" aria-label="Email">📧 neerajntl92@gmail.com</a>
+            <a href="tel:+917895329197" aria-label="Phone">📱 +91 78953 29197</a>
+            <span class="tagline">6+ years in cloud security </span>
+          </div>
+        </div>
+      </div>
+      <hr class="hr" />
+      <div class="about">
+        <div class="eyebrow">About</div>
+        <p>Cloud Security Automation Engineer with 6+ years building enterprise-grade security solutions across AWS and GCP, specializing in Python automation, Infrastructure as Code, Kubernetes, and proactive threat detection with a track record in large-scale cloud migrations and AI-driven security tooling.</p>
+      </div>
+    </header>
+
+    <main class="grid" role="main">
+      <section class="card section">
+        <div class="eyebrow">Core skills</div>
+        <h3>Cloud, Security, Automation</h3>
+        <div class="chips" aria-label="Skills">
+          <!-- AWS -->
+          <span class="chip">AWS Organizations</span>
+          <span class="chip">SCP</span>
+          <span class="chip">IAM</span>
+          <span class="chip">CloudTrail</span>
+          <span class="chip">GuardDuty</span>
+          <span class="chip">Security Hub</span>
+          <span class="chip">Inspector</span>
+          <span class="chip">Macie</span>
+          <span class="chip">CloudWatch</span>
+          <span class="chip">VPC</span>
+          <span class="chip">EKS</span>
+          <span class="chip">ECS</span>
+          <span class="chip">ECR</span>
+          <span class="chip">Lambda</span>
+          <span class="chip">S3</span>
+          <span class="chip">SQS</span>
+          <span class="chip">SNS</span>
+          <span class="chip">Config</span>
+          <span class="chip">WAF</span>
+          <span class="chip">Shield</span>
+          <span class="chip">Trusted Advisor</span>
+          <span class="chip">QuickSight</span>
+          <span class="chip">Boto3</span>
+
+          <!-- GCP -->
+          <span class="chip">GCP SCC</span>
+          <span class="chip">DLP</span>
+          <span class="chip">Pub/Sub</span>
+          <span class="chip">BigQuery</span>
+          <span class="chip">Cloud Logging</span>
+          <span class="chip">Cloud Functions</span>
+          <span class="chip">VPC (GCP)</span>
+          <span class="chip">VM</span>
+          <span class="chip">Cloud Storage</span>
+
+          <!-- Other -->
+          <span class="chip">Python</span>
+          <span class="chip">Django</span>
+          <span class="chip">Flask</span>
+          <span class="chip">Terraform (IaC)</span>
+          <span class="chip">OPA</span>
+          <span class="chip">Kubernetes</span>
+          <span class="chip">CI/CD</span>
+          <span class="chip">SIEM</span>
+          <span class="chip">CSPM</span>
+          <span class="chip">Vulnerability Mgmt</span>
+          <span class="chip">GitHub Actions</span>
+          <span class="chip">Snyk</span>
+          <span class="chip">Wiz</span>
+          <span class="chip">Orca</span>
+          <span class="chip">Hunters</span>
+        </div>
+      </section>
+
+
+
+      <section class="card section" aria-label="Featured projects">
+        <div class="eyebrow">Projects</div>
+        <h3>Featured Work</h3>
+        <div class="proj">
+          <div class="proj-item">
+            <h4>TRR‑SecuGuard360</h4>
+            <div class="meta">
+              <span class="pill">Python</span>
+              <span class="pill">AWS</span>
+              <span class="pill">GCP</span>
+              <span class="pill">Workflows & Step Functions</span>
+              <span class="pill">Threat Detection</span>
+            </div>
+            <p class="impact">Comprehensive cloud security monitoring and management platform providing centralized visibility, proactive threat detection, and automated response across AWS and GCP, implemented with testing best practices and agile versioning.</p>
+          </div>
+          <div class="proj-item">
+            <h4>TRR‑CostOptiCloud</h4>
+            <div class="meta">
+              <span class="pill">Python</span>
+              <span class="pill">CloudWatch Metrics</span>
+              <span class="pill">Cost Optimization</span>
+              <span class="pill">Utilization Insights</span>
+            </div>
+            <p class="impact">Analyzes unused and underutilized resources via AWS CloudWatch to produce actionable recommendations, improving efficiency and reducing spend with automated insights.</p>
+          </div>
+          <div class="proj-item">
+            <h4>AI‑based Commit Security Scanner</h4>
+            <div class="meta">
+              <span class="pill">AI</span>
+              <span class="pill">GitHub</span>
+              <span class="pill">Supply Chain</span>
+            </div>
+            <p class="impact">Innovative scanner for Git commit analysis to surface security risks early in the SDLC and strengthen developer-centric secure workflows.</p>
+          </div>
+          <div class="proj-item">
+            <h4>Base Image Hardening Initiative</h4>
+            <div class="meta">
+              <span class="pill">Container Security</span>
+              <span class="pill">Kubernetes</span>
+              <span class="pill">Vulnerability Mgmt</span>
+            </div>
+            <p class="impact">End‑to‑end program to harden base images, systematically identifying and remediating vulnerabilities across production containers.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card section" aria-label="Experience">
+        <div class="eyebrow">Experience</div>
+        <h3>Work History</h3>
+        <div class="xp">
+
+          <div class="xp-item">
+            <div class="xp-top">
+              <div>
+                <div class="role">Cloud Security Automation Engineer</div>
+                <div class="company">TheRealReal • Bangalore, India</div>
+              </div>
+              <div class="time">Dec 2022 – Present</div>
+            </div>
+            <ul class="ul">
+              <li>Led AWS Identity Center migration from Okta with a zero‑downtime strategy and cross‑functional enablement.</li>
+              <li>Implemented OPA policies enforcing Terraform compliance pre‑deployment for security guardrails.</li>
+              <li>Deployed security sensors across Kubernetes clusters and improved threat detection and compliance.</li>
+              <li>Orchestrated CloudTrail, GuardDuty, Organizations, SCPs, Inspector, and Macie for proactive detection and governance.</li>
+              <li>Enhanced GCP posture using Security Command Center, DLP policies, and Cloud Logging for centralized visibility.</li>
+              <li>Automated provisioning with Terraform, optimized container orchestration, and established end‑to‑end CI/CD pipelines.</li>
+              <li>Built Python automations for operational efficiency and collaborated on POCs to uplift security posture.</li>
+              <li>Proactively secured PII and triaged alerts from Orca and Hunters with incident collaboration using Upwind and Eureka.</li>
+            </ul>
+          </div>
+
+          <div class="xp-item">
+            <div class="xp-top">
+              <div>
+                <div class="role">Cloud Engineer</div>
+                <div class="company">News Technology Services • Bengaluru, India</div>
+              </div>
+              <div class="time">Feb 2021 – Dec 2022</div>
+            </div>
+            <ul class="ul">
+              <li>Migrated workloads to AWS using EC2, S3, VPC, ELB, and Auto Scaling, integrated with CloudWatch metrics.</li>
+              <li>Automated builds and deployments, authored Terraform templates, and supported CI/CD pipelines.</li>
+              <li>Containerized and deployed Python/Flask apps on Apache; built a Python cloud portal for automation and visualization.</li>
+            </ul>
+          </div>
+
+          <div class="xp-item">
+            <div class="xp-top">
+              <div>
+                <div class="role">Security Delivery Specialist</div>
+                <div class="company">IBM • Noida, India</div>
+              </div>
+              <div class="time">May 2019 – Feb 2021</div>
+            </div>
+            <ul class="ul">
+              <li>Automated cloud security solutions and internal Python testing frameworks with Agile delivery.</li>
+              <li>Partnered with app and infra teams to architect secure systems, performing periodic AWS service reviews.</li>
+              <li>Drove secure cloud and code‑level practices, including requirements, implementation, and maintenance.</li>
+            </ul>
+          </div>
+
+        </div>
+      </section>
+
+      <aside class="card section" aria-label="Education">
+        <div class="eyebrow">Education</div>
+        <h3>Degrees</h3>
+        <div class="edu">
+          <div class="edu-item">
+            <div>
+              <div class="degree">Master of Computer Application</div>
+              <div class="school">Birla Institute of Applied Sciences • Bhimtal, India</div>
+            </div>
+            <div class="when">2017 – 2019</div>
+          </div>
+          <div class="edu-item">
+            <div>
+              <div class="degree">Bachelor of Science (BSc)</div>
+              <div class="school">Kumaun University • Nainital, India</div>
+            </div>
+            <div class="when">2013 – 2016</div>
+          </div>
+        </div>
+      </aside>
+
+      <section class="card section" aria-label="Contact">
+        <div class="eyebrow">Open to</div>
+        <h3>Roles & Engagement</h3>
+        <div class="chips">
+          <span class="chip badge">Cloud Security Engineering</span>
+          <span class="chip badge">Security Automation</span>
+          <span class="chip badge">Platform Security</span>
+          <span class="chip badge">DevSecOps</span>
+          <span class="chip badge">Kubernetes Security</span>
+          <span class="chip badge">AI Security Tooling</span>
+        </div>
+        <div class="cta" role="region" aria-label="Call to action">
+          <p>Looking for roles in Cloud Security Automation, DevSecOps, or Platform Security.</p>
+          <a class="button" href="mailto:neerajntl92@gmail.com">Contact Neeraj →</a>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      © <span id="year"></span> Neeraj Pandey • Bangalore, India
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
